@@ -1,0 +1,72 @@
+/* notes: "What goes in the copper", owned by NOTES agent */
+.s-notes{--scent:#B5643C;--scent-ink:#fff;position:relative;height:100vh;height:100svh;min-height:660px;max-height:1120px;overflow:hidden;isolation:isolate;color:var(--ink);
+  background:var(--paper);transition:background-color .9s var(--ease)}
+.s-notes__head{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);align-items:start;gap:clamp(18px,2.6vh,30px) clamp(32px,5vw,96px);
+  padding:calc(var(--header-h) + clamp(14px,4.4vh,56px)) var(--pad) 0;pointer-events:none}
+.s-notes__t{grid-column:1/-1;font-family:var(--f-display);font-weight:500;font-size:clamp(58px,9.4vw,158px);line-height:.84;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.s-notes__w{display:inline-block;padding-bottom:.06em}
+.s-notes__w>span{display:inline-block;will-change:transform,filter}
+
+.s-notes__tabs{grid-column:1;display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto;align-self:start}
+.s-notes__tab{position:relative;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(18,13,10,.28);background:transparent;color:var(--ink);
+  font-family:var(--f-sans);font-weight:520;font-size:15px;letter-spacing:-.005em;line-height:38px;white-space:nowrap;overflow:hidden;isolation:isolate;
+  transition:color .45s var(--ease),border-color .45s var(--ease),transform .3s var(--ease)}
+/* the fill pours up from the bottom like oil into a flask */
+.s-notes__tab::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--scent);transform:translateY(102%);transition:transform .6s var(--ease-io)}
+.s-notes__tab:hover{border-color:var(--ink)}
+.s-notes__tab:active{transform:scale(.96)}
+.s-notes__tab.is-on{color:var(--scent-ink);border-color:var(--scent)}
+.s-notes__tab.is-on::before{transform:translateY(0)}
+.s-notes__tab[data-slug="mogra"]::before{background:var(--ink)}
+.s-notes__tab[data-slug="mogra"].is-on{color:var(--paper);border-color:var(--ink)}
+
+.s-notes__copy{grid-column:2;grid-row:2;pointer-events:auto;display:flex;flex-direction:column;gap:14px;max-width:360px;justify-self:end}
+.s-notes__recipe{font-size:17px;line-height:1.45;color:var(--ink);font-weight:430;text-wrap:pretty}
+.s-notes__buy{display:inline-flex;align-items:baseline;gap:12px;font-size:15px;font-weight:560;width:max-content}
+.s-notes__buy b{font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.s-notes__hint{font-size:13px;color:var(--mute)}
+.s-notes__hint-t{display:none}
+.s-notes.is-touch .s-notes__hint-d{display:none}
+.s-notes.is-touch .s-notes__hint-t{display:inline}
+.s-notes.is-reduced .s-notes__hint{display:none}
+
+.s-notes__stage{position:absolute;inset:0;bottom:clamp(44px,7vh,88px);z-index:2;touch-action:pan-y} /* white floor under the bottle so it never sits on the CTA edge */
+.s-notes__bottle{position:absolute;left:0;top:0;width:200px;height:357px;transform:translate3d(-9999px,0,0);z-index:1;display:block;cursor:pointer;-webkit-touch-callout:none}
+.s-notes.is-ready .s-notes__bottle{transition:none}
+.s-notes__bimg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none;user-select:none;
+  opacity:0;filter:blur(12px);transform:translateY(34px) scale(.985);transform-origin:50% 100%;
+  transition:opacity .7s var(--ease),filter .8s var(--ease),transform .9s var(--ease)}
+.s-notes__bimg.is-on{opacity:1;filter:blur(0) drop-shadow(0 26px 22px rgba(18,13,10,.16));transform:none}
+
+.s-notes__i{position:absolute;left:0;top:0;max-width:none;z-index:2;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  cursor:grab;opacity:0;transition:opacity .25s linear;filter:drop-shadow(0 8px 9px rgba(18,13,10,.17))}
+.s-notes__i.is-in{opacity:1}
+.s-notes__i.is-gone{pointer-events:none;z-index:1}
+.s-notes__i.is-grabbed{z-index:5;cursor:grabbing}
+.s-notes.is-dragging,.s-notes.is-dragging .s-notes__i{cursor:grabbing}
+.s-notes.is-reduced .s-notes__i{cursor:default}
+
+.s-notes__tag{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:baseline;gap:7px;padding:7px 12px 8px;border-radius:999px;background:var(--ink);color:var(--paper);
+  font-size:13px;line-height:1;white-space:nowrap;pointer-events:none;opacity:0;transform:translate3d(-999px,0,0);transition:opacity .18s linear}
+.s-notes__tag.is-on{opacity:1}
+.s-notes__tag b{font-weight:600}
+.s-notes__tag span{color:rgba(255,255,255,.66);font-weight:420}
+.s-notes__tag span::before{content:"·";margin-right:7px;color:rgba(255,255,255,.45)}
+
+/* physics failed: keep the bottle, centred */
+.s-notes.is-fallback .s-notes__bottle{left:50%;top:auto;bottom:0;transform:translateX(-50%);width:min(26vw,250px);height:auto;aspect-ratio:697/1243}
+
+@media (max-width:1023px){
+  .s-notes__head{grid-template-columns:1fr}
+  .s-notes__copy{grid-column:1;grid-row:auto;justify-self:start;max-width:520px;gap:10px}
+}
+@media (max-width:599px){
+  .s-notes{min-height:700px}
+  .s-notes__head{padding-top:calc(var(--header-h) + 14px);gap:16px}
+  .s-notes__t{font-size:clamp(52px,16vw,74px);line-height:.86}
+  .s-notes__tabs{gap:6px}
+  .s-notes__tab{height:36px;line-height:34px;padding:0 14px;font-size:14px}
+  .s-notes__recipe{font-size:15px;max-width:34ch}
+  .s-notes__buy{font-size:14px}
+  .s-notes__hint{font-size:12px}
+}

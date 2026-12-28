@@ -1,0 +1,49 @@
+{
+  "built": "2026-12-02",
+  "order": {
+    "css": [
+      "css/base.css",
+      "css/shell.css",
+      "css/home.css",
+      "css/sections/hero.css",
+      "css/sections/lineup.css",
+      "css/sections/rainmask.css",
+      "css/sections/notes.css",
+      "css/pages/shop.css",
+      "css/pages/kannauj.css",
+      "css/pages/common.css",
+      "css/pages/commerce.css",
+      "css/pages/account.css",
+      "css/pages/company.css",
+      "css/pages/journal.css"
+    ],
+    "js": [
+      "assets/vendor/gsap.min.js",
+      "assets/vendor/ScrollTrigger.min.js",
+      "assets/vendor/lenis.min.js",
+      "js/core.js",
+      "js/data.js",
+      "js/store.js",
+      "js/sections/hero.js",
+      "js/sections/lineup.js",
+      "js/sections/rainmask.js",
+      "js/sections/notes.js",
+      "js/home.js",
+      "js/pages/shop.js",
+      "js/pages/kannauj.js",
+      "js/pages/commerce.js",
+      "js/pages/account.js",
+      "js/pages/company.js",
+      "js/pages/journal.js",
+      "js/shell.js"
+    ]
+  },
+  "dist/ittar-app.js": {
+    "bytes": 464555,
+    "sha256": "7f023492ccf256b43f2b8a9e0630102a22122f37d6dd8c036e32142fcfe0f068"
+  },
+  "dist/ittar.css": {
+    "bytes": 179453,
+    "sha256": "f75c164afbdcff775e8688efe7f77c46ec17815c3717aa451fe35386131fc5fc"
+  }
+}

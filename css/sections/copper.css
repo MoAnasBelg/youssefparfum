@@ -1,0 +1,113 @@
+/* copper: From field to kuppi (KANNAUJ agent) */
+.s-copper{position:relative;background:var(--ink);color:var(--bone)}
+.s-copper__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.s-copper__stream{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.s-copper__track{position:relative;display:flex;height:100%;width:max-content;will-change:transform}
+.s-copper__intro,.s-copper__ch{position:relative;flex:none;height:100%}
+
+/* type */
+.s-copper__eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,235,229,.6)}
+.s-copper__title{font-family:var(--f-display);font-weight:500;line-height:.84;letter-spacing:-.025em;color:var(--paper)}
+.s-copper__title .s-copper__ln{display:block}
+.s-copper__lead{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:rgba(239,235,229,.78);max-width:31ch}
+.s-copper__h{position:absolute;z-index:4;font-family:var(--f-display);font-weight:500;font-size:min(6.4vw,11.5vh);line-height:.86;letter-spacing:-.02em;color:var(--paper);pointer-events:none}
+.s-copper__h .s-copper__ln{display:block;white-space:nowrap}
+.s-copper__num{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;font-family:var(--f-sans);font-size:13px;font-weight:560;letter-spacing:.02em;line-height:1;color:var(--clay)}
+.s-copper__num{text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.s-copper__nm{font-style:normal;color:rgba(239,235,229,.7);font-weight:460}
+.s-copper__copy{position:absolute;z-index:4}
+.s-copper__body{font-size:15px;line-height:1.55;color:rgba(239,235,229,.76);max-width:34ch}
+.s-copper__stat{display:grid;grid-template-columns:auto auto 1fr;align-items:end;gap:6px 14px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(239,235,229,.16)}
+.s-copper__q{display:flex;flex-direction:column;gap:4px}
+.s-copper__q b{font-family:var(--f-display);font-weight:280;font-size:clamp(30px,2.6vw,44px);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;color:var(--paper);white-space:nowrap}
+.s-copper__q span{font-size:12.5px;color:rgba(239,235,229,.58)}
+.s-copper__to{font-size:20px;color:var(--clay);padding-bottom:22px}
+.s-copper__src{grid-column:1/-1;font-size:12px;color:rgba(239,235,229,.45)}
+
+/* photos */
+.s-copper__frame{position:absolute;z-index:1;overflow:hidden;background:#24180f;clip-path:inset(0 100% 0 0)}
+.s-copper__img{position:absolute;top:0;left:-8%;width:116%;max-width:none;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.s-copper__cut{position:absolute;z-index:2;pointer-events:none;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));will-change:transform}
+
+/* entrances */
+.s-copper__ln,.s-copper__fade{opacity:0;filter:blur(10px);transform:translateY(28px);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.is-in .s-copper__ln,.is-in .s-copper__fade{opacity:1;filter:blur(0);transform:none}
+
+/* bottle */
+.s-copper__giant{position:absolute;z-index:0;font-family:var(--f-display);font-weight:600;line-height:.8;letter-spacing:-.03em;color:var(--clay);pointer-events:none;user-select:none}
+.s-copper__bottle{position:absolute;z-index:2;aspect-ratio:697/1243}
+.s-copper__bottle img{position:absolute;inset:0;width:100%;height:100%}
+.s-copper__glass{filter:grayscale(1) brightness(2.4) contrast(.6);opacity:.16}
+.s-copper__oil{clip-path:inset(100% 0 0 0);filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.s-copper__end{position:absolute;z-index:4}
+.s-copper__h--end{position:relative;margin-bottom:22px}
+.s-copper__buy{display:flex;align-items:center;gap:22px;margin-top:28px;flex-wrap:wrap}
+.s-copper__add{pointer-events:auto}
+.s-copper__more{font-size:14px;color:rgba(239,235,229,.8)}
+
+/* ---------- desktop / tablet: horizontal journey ---------- */
+@media (min-width:768px){
+  .s-copper{min-height:100vh}
+  .s-copper__intro{width:46vw;padding-left:var(--pad)}
+  .s-copper__eyebrow{position:absolute;left:var(--pad);top:max(13vh,100px)}
+  .s-copper__title{position:absolute;left:var(--pad);top:calc(max(13vh,100px) + 34px);font-size:min(9.4vw,17vh)}
+  .s-copper__lead{position:absolute;left:var(--pad);top:60vh}
+
+  .s-copper__ch--pick{width:66vw}
+  .s-copper__ch--pick .s-copper__frame{left:4vw;top:36vh;width:42vw;height:56vh}
+  .s-copper__ch--pick .s-copper__h{left:6vw;top:max(11vh,92px)}
+  .s-copper__ch--pick .s-copper__copy{left:49vw;top:31vh;width:15vw}
+  .s-copper__cut--pick{width:10vw;left:33vw;top:27vh}
+
+  .s-copper__ch--deg{width:86vw}
+  .s-copper__ch--deg .s-copper__frame{left:4vw;top:24vh;width:50vw;height:66vh}
+  .s-copper__ch--deg .s-copper__h{left:57vw;top:max(16vh,120px)}
+  .s-copper__ch--deg .s-copper__copy{left:57vw;top:58vh;width:14vw}
+  .s-copper__cut--deg{width:9vw;left:-1vw;top:66vh}
+
+  .s-copper__ch--bhapka{width:66vw}
+  .s-copper__ch--bhapka .s-copper__frame{left:4vw;top:11vh;width:27vw;height:77vh}
+  .s-copper__ch--bhapka .s-copper__img{object-position:84% 70%}
+  .s-copper__ch--bhapka .s-copper__h{left:34vw;top:max(13vh,96px)}
+  .s-copper__ch--bhapka .s-copper__copy{left:34vw;top:52vh;width:15vw}
+
+  .s-copper__ch--kuppi{width:78vw}
+  .s-copper__ch--kuppi .s-copper__frame{left:4vw;top:9vh;width:55vw;height:56vh}
+  .s-copper__ch--kuppi .s-copper__h{left:4vw;top:69vh}
+  .s-copper__ch--kuppi .s-copper__copy{left:62vw;top:58vh;width:14vw}
+
+  .s-copper__ch--deg .s-copper__img{object-position:22% 45%}
+
+  .s-copper__ch--bottle{width:max(80vw,1000px)}
+  .s-copper__giant{left:2vw;top:50%;transform:translateY(-46%);font-size:min(25vw,52vh)}
+  .s-copper__bottle{left:22vw;top:20vh;height:70vh}
+  .s-copper__end{left:52vw;top:22vh;width:min(24vw,360px)}
+  .s-copper__end .s-copper__h{font-size:min(5.4vw,10vh)}
+}
+
+/* ---------- phone: vertical stream ---------- */
+@media (max-width:767px){
+  .s-copper{height:auto!important}
+  .s-copper__pin{position:relative;height:auto;overflow:clip}
+  .s-copper__stream{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;inset:0 auto auto 0}
+  .s-copper__track{display:block;width:auto;height:auto;transform:none!important;padding:0 var(--pad) 14vh}
+  .s-copper__intro,.s-copper__ch{height:auto}
+  .s-copper__intro{padding:15vh 0 12vh}
+  .s-copper__title{font-size:clamp(68px,22vw,110px);margin-top:18px}
+  .s-copper__lead{margin-top:26px;font-size:16px;max-width:78%}
+  .s-copper__ch{margin-bottom:16vh}
+  .s-copper__frame{position:relative;width:100%;aspect-ratio:4/5}
+  .s-copper__ch--deg .s-copper__img{object-position:24% 50%}
+  .s-copper__ch--bhapka .s-copper__img{object-position:84% 70%}
+  .s-copper__ch--kuppi .s-copper__img{object-position:30% 55%}
+  .s-copper__ch--pick .s-copper__img{object-position:20% 55%}
+  .s-copper__h{position:relative;margin-top:-0.55em;padding-left:4px;font-size:clamp(52px,15.5vw,80px)}
+  .s-copper__num{margin-bottom:12px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .s-copper__copy{position:relative;margin-top:22px;max-width:80%}
+  .s-copper__cut{width:34vw;right:-4vw;top:-9vw}
+  .s-copper__cut--deg{width:26vw;left:-3vw;right:auto;top:auto;bottom:38%}
+  .s-copper__ch--bottle{margin-bottom:0;padding-top:4vh;min-height:auto}
+  .s-copper__giant{position:relative;display:block;font-size:40vw;text-align:center;margin-bottom:-50vw}
+  .s-copper__bottle{position:relative;height:62vh;height:62svh;margin:0 auto}
+  .s-copper__end{position:relative;margin-top:30px}
+}

@@ -1,0 +1,80 @@
+/* hero: owned by HERO agent. Mitti through a rain-streaked window. */
+.s-hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--paper);isolation:isolate;touch-action:pan-y}
+.s-hero__stage{position:absolute;inset:0;z-index:0;will-change:transform}
+.s-hero__img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:40% 50%}
+/* still of the live glass's first frame, shown until first input; fades up from black like the shader intro */
+.s-hero__poster{position:absolute;inset:0;display:none}
+.s-hero__poster img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.s-hero.is-poster .s-hero__poster{display:block;animation:s-hero-poster-in 1.6s cubic-bezier(.45,0,.55,1) both}
+@keyframes s-hero-poster-in{from{filter:brightness(0)}to{filter:brightness(1)}}
+.s-hero__gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s var(--ease)}
+.s-hero.is-gl .s-hero__gl{opacity:1}
+.s-hero__shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(0deg,rgba(18,13,10,.5) 0%,rgba(18,13,10,.12) 24%,rgba(18,13,10,0) 40%),
+    linear-gradient(180deg,rgba(18,13,10,.38) 0%,rgba(18,13,10,0) 16%)}
+
+/* still fallback: photo behind wet glass, drawn drops, no motion */
+.s-hero__still{position:absolute;inset:0;display:none;pointer-events:none}
+.s-hero.is-still .s-hero__still{display:block}
+.s-hero.is-still .s-hero__img{filter:blur(2.5px) saturate(.94) brightness(.92);transform:scale(1.04)}
+.s-hero__still i{position:absolute;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;
+  background:radial-gradient(circle at 50% 68%,rgba(255,236,214,.28) 0 22%,rgba(255,255,255,0) 52%),radial-gradient(circle at 38% 30%,rgba(255,255,255,.85) 0 9%,rgba(255,255,255,0) 22%),rgba(30,22,18,.10);
+  box-shadow:inset 0 -1px 2px rgba(255,255,255,.35),inset 0 2px 3px rgba(0,0,0,.35),0 1px 1.5px rgba(0,0,0,.35)}
+.s-hero__still b{position:absolute;width:3px;border-radius:3px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.18) 70%,rgba(255,255,255,.4));box-shadow:0 0 1px rgba(0,0,0,.25)}
+
+/* copy column: right of the bottle, over the green horizon */
+.s-hero__copy{position:absolute;z-index:2;right:var(--pad);top:calc(var(--header-h) + 15vh);width:min(30vw,440px)}
+.s-hero__kicker{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,4.1vw,74px);line-height:.9;letter-spacing:-.015em;text-shadow:0 2px 24px rgba(18,13,10,.35)}
+.s-hero__kicker span{display:inline-block}
+.s-hero__line{margin-top:22px;max-width:32ch;font-size:clamp(15px,1.12vw,17px);line-height:1.5;color:rgba(255,255,255,.88);text-shadow:0 1px 14px rgba(18,13,10,.5)}
+.s-hero__actions{display:flex;align-items:center;gap:26px;margin-top:28px;flex-wrap:wrap}
+.s-hero__all{font-weight:560;font-size:15px;padding:6px 0;color:var(--paper)}
+
+/* the word: sits low over the earth, cropped by the bottom edge */
+.s-hero__title{position:absolute;z-index:1;right:calc(var(--pad) - .02em);bottom:-.062em;margin:0;
+  font-size:clamp(200px,30vw,620px);font-weight:500;line-height:.86;letter-spacing:-.035em;white-space:nowrap;pointer-events:none;
+  color:var(--paper);text-shadow:0 10px 60px rgba(18,13,10,.22)}
+.s-hero__ch{display:inline-block}
+.s-hero__ch>span{display:inline-block;transform-origin:50% 100%;will-change:transform,filter}
+
+.s-hero__foot{position:absolute;z-index:2;left:var(--pad);bottom:clamp(22px,3.4vh,34px);display:flex;align-items:center;gap:18px}
+.s-hero__label{font-size:11px;font-weight:620;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.s-hero__sound{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.38);font-size:12.5px;font-weight:560;color:var(--paper);transition:border-color .3s,background .3s}
+.s-hero__sound:hover{border-color:rgba(255,255,255,.8)}
+.s-hero__sound i{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.s-hero__sound b{width:2px;height:3px;border-radius:1px;background:currentColor;transition:height .3s var(--ease)}
+.s-hero.is-sound .s-hero__sound{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.75)}
+.s-hero.is-sound .s-hero__sound b{animation:s-hero-eq .9s var(--ease-io) infinite alternate}
+.s-hero.is-sound .s-hero__sound b:nth-child(2){animation-delay:-.3s}
+.s-hero.is-sound .s-hero__sound b:nth-child(3){animation-delay:-.6s}
+.s-hero.is-sound .s-hero__sound b:nth-child(4){animation-delay:-.15s}
+@keyframes s-hero-eq{0%{height:3px}100%{height:11px}}
+.s-hero__hint{font-size:13px;color:rgba(255,255,255,.72)}
+.s-hero__hint>span{display:inline-block;transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
+.s-hero__hint>span::before{content:"";display:inline-block;width:18px;height:1px;margin:0 10px 4px 0;background:currentColor;opacity:.6;vertical-align:middle}
+.s-hero.is-wiped .s-hero__hint>span,.s-hero.is-still .s-hero__hint>span{opacity:0;filter:blur(6px);transform:translateY(-6px)}
+
+@media (max-width:1100px) and (min-width:701px){
+  .s-hero__copy{width:min(36vw,400px);top:calc(var(--header-h) + 10vh)}
+  .s-hero__title{font-size:27vw}
+}
+@media (max-aspect-ratio:1/1) and (min-width:701px){
+  .s-hero__copy{top:auto;bottom:calc(27vw + 40px);left:var(--pad);right:auto;width:min(60vw,460px)}
+  .s-hero__title{font-size:34vw;right:auto;left:calc(var(--pad) - .03em)}
+  .s-hero__foot{left:auto;right:var(--pad)}
+}
+@media (max-width:700px){
+  .s-hero{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 18px}
+  .s-hero__title{position:relative;right:auto;bottom:auto;order:1;font-size:44vw;line-height:.74;margin:0 0 0 -.03em;letter-spacing:-.04em}
+  .s-hero__copy{position:relative;right:auto;top:auto;width:auto;order:2;margin-top:14px}
+  .s-hero__kicker{display:none}
+  .s-hero__line{margin-top:0;font-size:15px;max-width:34ch}
+  .s-hero__actions{margin-top:16px;gap:20px}
+  .s-hero__buy{height:48px;padding:0 22px}
+  .s-hero__foot{position:relative;left:auto;bottom:auto;order:3;margin-top:18px;justify-content:space-between}
+  .s-hero__label{display:none}
+  .s-hero__hint{order:-1}
+  .s-hero__shade{background:linear-gradient(0deg,rgba(18,13,10,.82) 0%,rgba(18,13,10,.5) 26%,rgba(18,13,10,0) 46%),linear-gradient(180deg,rgba(18,13,10,.45) 0%,rgba(18,13,10,0) 16%)}
+}
+@media (prefers-reduced-motion:reduce){.s-hero.is-sound .s-hero__sound b{animation:none;height:8px}}

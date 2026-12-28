@@ -1,0 +1,8 @@
+{
+  "name": "ittar-store",
+  "private": true,
+  "type": "module",
+  "description": "ITTAR | Attar Store: static source plus native UiChemy WordPress build scripts",
+  "scripts": { "build": "node tools/build-dist.mjs", "serve": "node tools/serve.mjs . 8820" },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
